@@ -1,90 +1,248 @@
-html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>India Static GK Explorer — GI Tags, Ramsar Sites, Parks & HQs</title>
+  <title>India Static GK Explorer — GI Tags, Ramsar Sites, National Parks, Sanctuaries & HQs</title>
+  <meta name="description" content="Complete state-wise and sublist explorer for Indian GI Tags, Ramsar Wetland Sites, National Parks, Wildlife Sanctuaries, and National/International Headquarters with free MCQ practice quiz." />
   <style>
-    body { font-family: system-ui, Arial, sans-serif; margin: 0; background: #0f172a; color: #f8fafc; }
-    header { padding: 24px; background: #1e293b; border-bottom: 1px solid #334155; }
-    main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    :root { --bg: #0b1120; --card: #151f32; --border: #26354f; --text: #f8fafc; --muted: #94a3b8; --accent: #3b82f6; --accent-hover: #2563eb; --green: #10b981; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { padding: 28px 16px; background: linear-gradient(135deg, #0f172a, #1e293b); border-bottom: 1px solid var(--border); text-align: center; }
+    header h1 { margin: 0 0 6px; font-size: 1.85rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+    main { max-width: 1080px; margin: 22px auto; padding: 0 16px 48px; }
+    
+    /* Promo / Monetization Bar */
+    .promo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: #172554; border: 1px solid #1d4ed8; padding: 14px 18px; border-radius: 12px; margin-bottom: 20px; }
+    .promo-bar strong { color: #93c5fd; }
+    .promo-btn { background: var(--green); color: #052e16; font-weight: 700; text-decoration: none; padding: 9px 16px; border-radius: 8px; font-size: 0.9rem; white-space: nowrap; }
+    .promo-btn:hover { opacity: 0.92; }
+
+    /* Navigation Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn { padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .quiz-toggle { margin-left: auto; background: #7c3aed; border-color: #7c3aed; color: #fff; }
+    .quiz-toggle.active { background: #5b21b6; }
+
+    /* Sublist Pills */
+    .sublists { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; align-items: center; }
+    .sublists span { font-size: 0.8rem; color: var(--muted); margin-right: 4px; }
+    .pill { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: #0f172a; color: #cbd5e1; font-size: 0.8rem; cursor: pointer; }
+    .pill.active { background: #1d4ed8; border-color: #3b82f6; color: #fff; }
+
+    /* Search & Filter Controls */
     .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-    input, select, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: #f8fafc; }
-    button.active { background: #2563eb; border-color: #2563eb; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; }
-    .badge { display: inline-block; font-size: 12px; padding: 3px 8px; border-radius: 999px; background: #334155; margin-bottom: 8px; }
-    .meta { color: #cbd5e1; font-size: 14px; margin-top: 6px; }
+    input, select { padding: 11px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.95rem; }
+    input { flex: 1; min-width: 240px; }
+    select { min-width: 190px; }
+    .stats { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+
+    /* Cards Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .badge { font-size: 0.75rem; padding: 3px 9px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; color: #93c5fd; font-weight: 600; }
+    .badge.sub { color: #fcd34d; border-color: #78350f; background: #451a03; }
+    .card h3 { margin: 0 0 8px; font-size: 1.1rem; color: #fff; }
+    .meta { color: #cbd5e1; font-size: 0.88rem; margin-top: 5px; }
+
+    /* Quiz Box */
+    .quiz-box { display: none; background: var(--card); border: 1px solid #4c1d95; border-radius: 14px; padding: 22px; margin-bottom: 20px; }
+    .quiz-box.open { display: block; }
+    .quiz-options { display: grid; gap: 10px; margin: 16px 0; }
+    .opt-btn { text-align: left; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); background: #0f172a; color: var(--text); cursor: pointer; font-size: 0.95rem; }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-btn.correct { background: #064e3b; border-color: #10b981; }
+    .opt-btn.wrong { background: #7f1d1d; border-color: #ef4444; }
+    .next-q { background: var(--accent); color: #fff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+
+    footer { text-align: center; padding: 24px 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+    footer a { color: #93c5fd; text-decoration: none; margin: 0 8px; }
   </style>
 </head>
 <body>
   <header>
     <h1>India Static GK Explorer</h1>
-    <p>GI Tags • Ramsar Sites • National Parks • Wildlife Sanctuaries • HQs</p>
+    <p>GI Tags • Ramsar Wetland Sites • National Parks • Wildlife Sanctuaries • Headquarters</p>
   </header>
+
   <main>
-    <div class="controls" id="tabs">
-      <button class="active" data-cat="All">All</button>
-      <button data-cat="GI Tag">GI Tags</button>
-      <button data-cat="Ramsar Site">Ramsar Sites</button>
-      <button data-cat="National Park">National Parks</button>
-      <button data-cat="Wildlife Sanctuary">Wildlife Sanctuaries</button>
-      <button data-cat="HQ">Headquarters</button>
+    <!-- Replace # with your Topmate / Cosmofeed PDF checkout link when ready -->
+    <div class="promo-bar">
+      <div>
+        <strong>Exam Revision Pack:</strong> Get all 5 Static GK Lists + 500 Practice MCQs in one clean printable PDF.
+      </div>
+      <a class="promo-btn" href="#download-pdf" onclick="alert('Tip: Replace this link in index.html with your Topmate or Cosmofeed PDF checkout URL!'); return false;">Download PDF Pack (₹49)</a>
     </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" data-cat="All">All Modules</button>
+      <button class="tab-btn" data-cat="GI Tag">GI Tags</button>
+      <button class="tab-btn" data-cat="Ramsar Site">Ramsar Sites</button>
+      <button class="tab-btn" data-cat="National Park">National Parks</button>
+      <button class="tab-btn" data-cat="Wildlife Sanctuary">Wildlife Sanctuaries</button>
+      <button class="tab-btn" data-cat="HQ">Headquarters</button>
+      <button class="tab-btn quiz-toggle" id="quizToggle">Practice MCQ Quiz</button>
+    </div>
+
+    <!-- Interactive MCQ Quiz Mode -->
+    <section class="quiz-box" id="quizBox">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="badge" id="quizTag">Static GK Quiz</span>
+        <span style="font-size:0.9rem; color:#cbd5e1;">Score: <strong id="score">0</strong> / <strong id="totalQ">0</strong></span>
+      </div>
+      <h3 id="questionText" style="margin-top:12px;">Loading question...</h3>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div id="quizFeedback" style="font-size:0.9rem; margin-bottom:12px; color:#fcd34d;"></div>
+      <button class="next-q" id="nextQBtn">Next Question →</button>
+    </section>
+
+    <!-- Trending Sublists -->
+    <div class="sublists" id="sublists"></div>
+
+    <!-- Search & State Filter -->
     <div class="controls">
-      <input id="search" type="text" placeholder="Search name, state, or exam note..." style="flex:1; min-width:220px;" />
+      <input id="search" type="text" placeholder="Search GI tag, Ramsar site, park, HQ, state, or exam fact..." />
       <select id="stateFilter"><option value="All">All States / Regions</option></select>
     </div>
+
+    <div class="stats" id="stats">Loading entries...</div>
     <div class="grid" id="results"></div>
   </main>
+
+  <footer>
+    <p>Educational reference compiled from public registry records for UPSC, SSC, Banking & State PSC aspirants.</p>
+    <p>
+      <a href="about.html">About</a> •
+      <a href="privacy-policy.html">Privacy Policy</a> •
+      <a href="disclaimer.html">Disclaimer</a>
+    </p>
+  </footer>
+
+  <script src="data.js"></script>
   <script>
-    const items = [
-      { name: "Pochampally Ikat", cat: "GI Tag", loc: "Telangana", note: "Handloom saree; geometric tie-and-dye." },
-      { name: "Chilika Lake", cat: "Ramsar Site", loc: "Odisha", note: "India's first Ramsar wetland; brackish lagoon." },
-      { name: "Kaziranga National Park", cat: "National Park", loc: "Assam", note: "Famous for greater one-horned rhinoceros." },
-      { name: "Point Calimere Wildlife Sanctuary", cat: "Wildlife Sanctuary", loc: "Tamil Nadu", note: "Coastal wetland and migratory bird habitat." },
-      { name: "Reserve Bank of India (RBI)", cat: "HQ", loc: "Mumbai, Maharashtra", note: "Central bank of India; est. 1935." }
-    ];
+    const items = window.GK_DATA || [];
     const results = document.getElementById("results");
     const search = document.getElementById("search");
     const stateFilter = document.getElementById("stateFilter");
-    const tabs = [...document.querySelectorAll("#tabs button")];
-    let activeCat = "All";
+    const sublistsEl = document.getElementById("sublists");
+    const statsEl = document.getElementById("stats");
+    const tabs = [...document.querySelectorAll(".tab-btn[data-cat]")];
 
-    [...new Set(items.map(i => i.loc))].sort().forEach(loc => {
+    let activeCat = "All";
+    let activeSub = "All";
+
+    // Populate States Dropdown
+    [...new Set(items.map(i => i.state))].sort().forEach(st => {
       const opt = document.createElement("option");
-      opt.value = loc; opt.textContent = loc;
+      opt.value = st; opt.textContent = st;
       stateFilter.appendChild(opt);
     });
 
-    function render() {
-      const q = search.value.trim().toLowerCase();
-      const loc = stateFilter.value;
-      const filtered = items.filter(i =>
-        (activeCat === "All" || i.cat === activeCat) &&
-        (loc === "All" || i.loc === loc) &&
-        (!q || `${i.name} ${i.loc} ${i.note}`.toLowerCase().includes(q))
-      );
-      results.innerHTML = filtered.map(i => `
-        <article class="card">
-          <span class="badge">${i.cat}</span>
-          <h3>${i.name}</h3>
-          <div class="meta"><strong>Location:</strong> ${i.loc}</div>
-          <div class="meta">${i.note}</div>
-        </article>
-      `).join("") || "<p>No matching entries.</p>";
+    function renderSublists() {
+      const pool = activeCat === "All" ? items : items.filter(i => i.cat === activeCat);
+      const subs = ["All", ...new Set(pool.map(i => i.sub).filter(Boolean))];
+      sublistsEl.innerHTML = `<span>Trending Sublists:</span>` + subs.map(s => `
+        <button class="pill ${activeSub === s ? 'active' : ''}" data-sub="${s}">${s === 'All' ? 'All Sublists' : s}</button>
+      `).join("");
+
+      sublistsEl.querySelectorAll(".pill").forEach(p => {
+        p.addEventListener("click", () => {
+          activeSub = p.dataset.sub;
+          renderSublists();
+          render();
+        });
+      });
     }
 
-    tabs.forEach(btn => btn.addEventListener("click", () => {
-      tabs.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCat = btn.dataset.cat;
-      render();
-    }));
-    search.addEventListener("input", render);
-    stateFilter.addEventListener("change", render);
-    render();
-  </script>
-</body>
-</html>
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const st = stateFilter.value;
+      const filtered = items.filter(i =>
+        (activeCat === "All" || i.cat === activeCat) &&
+        (activeSub === "All" || i.sub === activeSub) &&
+        (st === "All" || i.state === st) &&
+        (!q || `${i.name} ${i.cat} ${i.sub} ${i.state} ${i.loc} ${i.note}`.toLowerCase().includes(q))
+      );
+
+      statsEl.textContent = `Showing ${filtered.length} of ${items.length} exam entries`;
+      results.innerHTML = filtered.map(i => `
+        <article class="card">
+          <div>
+            <div class="badges">
+              <span class="badge">${i.cat}</span>
+              ${i.sub ? `<span class="badge sub">${i.sub}</span>` : ""}
+            </div>
+            <h3>${i.name}</h3>
+            <div class="meta"><strong>Location:</strong> ${i.loc}</div>
+            <div class="meta">${i.note}</div>
+          </div>
+        </article>
+        ).join("") || No matching entries found. Try clearing your search or switching filters.`;
+}
+tabs.forEach(btn => btn.addEventListener("click", () => {
+tabs.forEach(b => b.classList.remove("active"));
+btn.classList.add("active");
+activeCat = btn.dataset.cat;
+activeSub = "All";
+renderSublists();
+render();
+if (quizBox.classList.contains("open")) loadQuestion();
+}));
+search.addEventListener("input", render);
+stateFilter.addEventListener("change", render);
+// --- AUTO-GENERATED MCQ QUIZ ENGINE ---
+const quizToggle = document.getElementById("quizToggle");
+const quizBox = document.getElementById("quizBox");
+const questionText = document.getElementById("questionText");
+const quizOptions = document.getElementById("quizOptions");
+const quizFeedback = document.getElementById("quizFeedback");
+const quizTag = document.getElementById("quizTag");
+const scoreEl = document.getElementById("score");
+const totalQEl = document.getElementById("totalQ");
+let score = 0, totalQ = 0, answered = false;
+quizToggle.addEventListener("click", () => {
+quizBox.classList.toggle("open");
+quizToggle.classList.toggle("active");
+if (quizBox.classList.contains("open")) loadQuestion();
+});
+function loadQuestion() {
+answered = false;
+quizFeedback.textContent = "";
+const pool = activeCat === "All" ? items : items.filter(i => i.cat === activeCat);
+if (pool.length < 4) return;
+const target = pool[Math.floor(Math.random() * pool.length)];
+const wrongStates = [...new Set(items.map(i => i.state).filter(s => s !== target.state))]
+.sort(() => 0.5 - Math.random()).slice(0, 3);
+const choices = [target.state, ...wrongStates].sort(() => 0.5 - Math.random());
+quizTag.textContent = ${target.cat} Quiz;
+questionText.textContent = Where is "${target.name}" located?;
+quizOptions.innerHTML = choices.map(c => <button class="opt-btn">${c}</button>).join("");
+quizOptions.querySelectorAll(".opt-btn").forEach(btn => {
+btn.addEventListener("click", () => {
+if (answered) return;
+answered = true;
+totalQ++;
+if (btn.textContent === target.state) {
+btn.classList.add("correct");
+score++;
+quizFeedback.textContent = Correct! Exam Note: ${target.note};
+} else {
+btn.classList.add("wrong");
+quizOptions.querySelectorAll(".opt-btn").forEach(b => {
+if (b.textContent === target.state) b.classList.add("correct");
+});
+quizFeedback.textContent = Incorrect — Answer: ${target.state}. (${target.note});
+}
+scoreEl.textContent = score;
+totalQEl.textContent = totalQ;
+});
+});
+}
+document.getElementById("nextQBtn").addEventListener("click", loadQuestion);
+renderSublists();
+render();
+
