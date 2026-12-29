@@ -1,8 +1,2 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
-  <url><loc>https://github.io</loc><priority>1.0</priority></url>
-  <url><loc>https://github.io</loc><priority>0.6</priority></url>
-  <url><loc>https://github.io</loc><priority>0.4</priority></url>
-  <url><loc>https://github.io</loc><priority>0.4</priority></url>
-</urlset>
+copy(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://sitemaps.org">\n${["", "about.html", "privacy-policy.html", "disclaimer.html"].map(p => `  <url><loc>${location.origin}/staticgk.github.io/${p}</loc></url>`).join("\n")}\n</urlset>`);
 
