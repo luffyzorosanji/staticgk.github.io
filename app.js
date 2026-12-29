@@ -1,4 +1,5 @@
-const items = window.GK_DATA || [];
+const baseItems = (window.GK_DATA || []).filter(i => i.cat !== "Ramsar Site");
+const items = [...(window.RAMSAR_DATA || []), ...baseItems];
 const results = document.getElementById("results");
 const search = document.getElementById("search");
 const stateFilter = document.getElementById("stateFilter");
