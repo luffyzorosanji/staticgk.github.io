@@ -1,0 +1,90 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Static GK Explorer — GI Tags, Ramsar Sites, Parks & HQs</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 0; background: #0f172a; color: #f8fafc; }
+    header { padding: 24px; background: #1e293b; border-bottom: 1px solid #334155; }
+    main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    input, select, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: #f8fafc; }
+    button.active { background: #2563eb; border-color: #2563eb; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; }
+    .badge { display: inline-block; font-size: 12px; padding: 3px 8px; border-radius: 999px; background: #334155; margin-bottom: 8px; }
+    .meta { color: #cbd5e1; font-size: 14px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>India Static GK Explorer</h1>
+    <p>GI Tags • Ramsar Sites • National Parks • Wildlife Sanctuaries • HQs</p>
+  </header>
+  <main>
+    <div class="controls" id="tabs">
+      <button class="active" data-cat="All">All</button>
+      <button data-cat="GI Tag">GI Tags</button>
+      <button data-cat="Ramsar Site">Ramsar Sites</button>
+      <button data-cat="National Park">National Parks</button>
+      <button data-cat="Wildlife Sanctuary">Wildlife Sanctuaries</button>
+      <button data-cat="HQ">Headquarters</button>
+    </div>
+    <div class="controls">
+      <input id="search" type="text" placeholder="Search name, state, or exam note..." style="flex:1; min-width:220px;" />
+      <select id="stateFilter"><option value="All">All States / Regions</option></select>
+    </div>
+    <div class="grid" id="results"></div>
+  </main>
+  <script>
+    const items = [
+      { name: "Pochampally Ikat", cat: "GI Tag", loc: "Telangana", note: "Handloom saree; geometric tie-and-dye." },
+      { name: "Chilika Lake", cat: "Ramsar Site", loc: "Odisha", note: "India's first Ramsar wetland; brackish lagoon." },
+      { name: "Kaziranga National Park", cat: "National Park", loc: "Assam", note: "Famous for greater one-horned rhinoceros." },
+      { name: "Point Calimere Wildlife Sanctuary", cat: "Wildlife Sanctuary", loc: "Tamil Nadu", note: "Coastal wetland and migratory bird habitat." },
+      { name: "Reserve Bank of India (RBI)", cat: "HQ", loc: "Mumbai, Maharashtra", note: "Central bank of India; est. 1935." }
+    ];
+    const results = document.getElementById("results");
+    const search = document.getElementById("search");
+    const stateFilter = document.getElementById("stateFilter");
+    const tabs = [...document.querySelectorAll("#tabs button")];
+    let activeCat = "All";
+
+    [...new Set(items.map(i => i.loc))].sort().forEach(loc => {
+      const opt = document.createElement("option");
+      opt.value = loc; opt.textContent = loc;
+      stateFilter.appendChild(opt);
+    });
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const loc = stateFilter.value;
+      const filtered = items.filter(i =>
+        (activeCat === "All" || i.cat === activeCat) &&
+        (loc === "All" || i.loc === loc) &&
+        (!q || `${i.name} ${i.loc} ${i.note}`.toLowerCase().includes(q))
+      );
+      results.innerHTML = filtered.map(i => `
+        <article class="card">
+          <span class="badge">${i.cat}</span>
+          <h3>${i.name}</h3>
+          <div class="meta"><strong>Location:</strong> ${i.loc}</div>
+          <div class="meta">${i.note}</div>
+        </article>
+      `).join("") || "<p>No matching entries.</p>";
+    }
+
+    tabs.forEach(btn => btn.addEventListener("click", () => {
+      tabs.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+      render();
+    }));
+    search.addEventListener("input", render);
+    stateFilter.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>
